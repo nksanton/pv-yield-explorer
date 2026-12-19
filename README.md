@@ -43,9 +43,9 @@ This hypothetical 13 kWp installation uses a shared location at **35.02381° N, 
 
 A sample run for these inputs estimated **19,190.27 kWh/year** in total. The previews show the filled form and extracts from the results.
 
-![Filled form with three PV surfaces in Ierapetra](example-inputs.png)
+![Filled form with three PV surfaces in Ierapetra](images/example-inputs.png)
 
-![Monthly production totals and the annual summary for the Ierapetra example](example-results.png)
+![Monthly production totals and the annual summary for the Ierapetra example](images/example-results.png)
 
 ## Method and assumptions
 
