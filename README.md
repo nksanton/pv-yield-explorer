@@ -1,6 +1,6 @@
 # PV Yield Explorer
 
-A Python tool that estimates solar electricity production for a photovoltaic installation with several surfaces at one location. Model a roof, façade, canopy, or greenhouse section with its own panel count, module power, tilt, and azimuth.
+A Python tool that estimates solar electricity production for a photovoltaic installation with several surfaces at one location. Model a roof, facade, canopy, or greenhouse section with its own panel count, module power, tilt, and azimuth.
 
 The project grew out of a university thesis case study on greenhouse photovoltaics. The same workflow applies to other fixed-mount PV installations.
 
@@ -41,7 +41,7 @@ This hypothetical 13 kWp installation uses a shared location at **35.02381° N, 
 | --- | ---: | ---: | ---: | ---: |
 | South roof | 12 | 500 | 25° | 180° |
 | East roof | 8 | 500 | 25° | 90° |
-| West façade | 6 | 500 | 90° | 270° |
+| West facade | 6 | 500 | 90° | 270° |
 
 A sample run for these inputs estimated **19,190.27 kWh/year** in total. The previews show the filled form and extracts from the results.
 
