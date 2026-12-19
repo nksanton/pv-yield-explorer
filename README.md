@@ -1,6 +1,6 @@
 # PV Yield Explorer
 
-A Python notebook that estimates solar electricity production for a photovoltaic installation with several surfaces at one location. Model a roof, façade, canopy, or greenhouse section with its own panel count, module power, tilt, and azimuth.
+A Python tool that estimates solar electricity production for a photovoltaic installation with several surfaces at one location. Model a roof, façade, canopy, or greenhouse section with its own panel count, module power, tilt, and azimuth.
 
 The project grew out of a university thesis case study on greenhouse photovoltaics. The same workflow applies to other fixed-mount PV installations.
 
@@ -12,24 +12,26 @@ The project grew out of a university thesis case study on greenhouse photovoltai
 | Production by surface | Installed power (kWp) and the two production figures for each surface and month |
 | Annual production summary | Annual energy (kWh/year), average monthly energy, and average daily energy for each surface and the whole installation |
 
-## Run the notebook
+## How to run PV Yield Explorer
 
 ### Google Colab
 
-1. Download [pv_yield_explorer.ipynb](pv_yield_explorer.ipynb).
-2. Open [Google Colab](https://colab.research.google.com/) and use **File → Upload notebook**.
-3. Choose **Runtime → Run all**.
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/nksanton/pv-yield-explorer/blob/main/pv_yield_explorer.ipynb). You can also download [the notebook](pv_yield_explorer.ipynb) and upload it using **File → Upload notebook**.
+2. Choose **Runtime → Run all**.
+3. Enter the location. Use **Add surface** for each additional surface, then choose **Calculate**.
 
-### Local JupyterLab
+### Python terminal
 
-From the repository folder, install the dependencies and open the notebook.
+Download or clone this repository. Open a terminal in the repository folder and run the following commands.
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab
-jupyter lab pv_yield_explorer.ipynb
+python -m pip install pandas
+python pv_yield_cli.py
 ```
 
-Run all cells, enter the location once, and add the surfaces you want to model with **Add surface**. The first surface is ready to fill in. Choose **Calculate** to fetch the estimates. An internet connection and a location covered by PVGIS-SARAH3 are required.
+Enter the latitude, longitude, and number of surfaces. For each surface, give its panel count, panel power in Wp, tilt, and compass azimuth. The surface name is optional. The terminal prints the installed power, monthly and mean daily results, and annual summary for the surfaces and the whole installation.
+
+Both methods require an internet connection to PVGIS and a location covered by PVGIS-SARAH3.
 
 ## Example · Ierapetra, Greece
 
@@ -49,8 +51,10 @@ A sample run for these inputs estimated **19,190.27 kWh/year** in total. The pre
 
 ## Method and assumptions
 
-The notebook runs a PVGIS 5.3 `PVcalc` request for each surface, then adds the surface estimates for each month. The model uses PVGIS-SARAH3, crystalline silicon (2025), horizon shading, ventilated mounting, and 14% system losses.
+Both interfaces run a PVGIS 5.3 `PVcalc` request for each surface, then add the surface estimates for each month. The model uses PVGIS-SARAH3, crystalline silicon (2025), horizon shading, ventilated mounting, and 14% system losses.
 
 Annual production is the sum of the 12 monthly estimates. Average monthly production is annual production divided by 12, and average daily production uses a 365-day reference year.
+
+The calculations live in `pv_yield_core.py`. After editing that file, run `python sync_notebook.py` to bundle the updated code into the standalone Colab notebook.
 
 Data and calculation model provided by the European Commission’s Joint Research Centre. [PVGIS API documentation](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/api-non-interactive-service_en) · [Grid-connected PV calculation](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/grid-connected-pv_en)
