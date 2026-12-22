@@ -47,13 +47,13 @@ A sample run for these inputs estimated **19,190.27 kWh/year** in total. The pre
 
 ### Input data · PV surface settings
 
-![Filled form with three PV surfaces in Ierapetra](images/example-inputs.png)
+![Filled form with three PV surfaces in Ierapetra](images/colab/example-inputs.png)
 
 ---
 
 ### Output data · Production results
 
-![Monthly production totals and the annual summary for the Ierapetra example](images/example-results.png)
+![Monthly production totals and the annual summary for the Ierapetra example](images/colab/example-results.png)
 
 ## Method and assumptions
 
@@ -61,6 +61,6 @@ Both interfaces run a PVGIS 5.3 `PVcalc` request for each surface, then add the 
 
 Annual production is the sum of the 12 monthly estimates. Average monthly production is annual production divided by 12, and average daily production uses a 365-day reference year.
 
-The calculations live in `pv_yield_core.py`. After editing that file, run `python sync_notebook.py` to bundle the updated code into the standalone Colab notebook.
+The shared calculations live in [`pv_yield/core.py`](pv_yield/core.py). After editing that file, run `python tools/sync_notebook.py` to bundle the updated code into the standalone Colab notebook.
 
 Data and calculation model provided by the European Commission’s Joint Research Centre. [PVGIS API documentation](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/api-non-interactive-service_en) · [Grid-connected PV calculation](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/grid-connected-pv_en)

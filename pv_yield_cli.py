@@ -2,7 +2,7 @@
 
 import sys
 
-from pv_yield_core import (
+from pv_yield.core import (
     ANNUAL_COLUMN,
     DAILY_COLUMN,
     FIXED_NOTE,
