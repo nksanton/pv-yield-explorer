@@ -29,9 +29,26 @@ python -m pip install -r requirements.txt
 python pv_yield_cli.py
 ```
 
-Enter the latitude, longitude, and number of surfaces. For each surface, give its panel count, panel power in Wp, tilt, and compass azimuth. The surface name is optional. The terminal prints the installed power, monthly and mean daily results, and annual summary for the surfaces and the whole installation.
+Follow the prompts using the [input guide](#what-to-enter). The terminal prints the installed power, monthly and mean daily results, and annual summary for the surfaces and the whole installation.
 
 Both methods require an internet connection to PVGIS and a location covered by PVGIS-SARAH3.
+
+## What to enter
+
+Enter the site coordinates once. Use a separate surface for each group of panels that has a different tilt, azimuth, or rated power per panel.
+
+| Field | What to enter | Example |
+| --- | --- | --- |
+| Latitude (°) | Site latitude in decimal degrees from −90 to 90. Use positive values for north and negative values for south. | `35.02381` |
+| Longitude (°) | Site longitude in decimal degrees from −180 to 180. Use positive values for east and negative values for west. | `25.77396` |
+| Number of surfaces | In the terminal, enter a positive whole number. In Colab, use **Add surface** for each surface after the first. | `3` for the two roof slopes and the west facade |
+| Surface name (optional) | A label that helps you identify the surface in the results. You can leave this field blank. | `South roof` |
+| Panel count | The number of panels on this surface. Enter a whole number of at least 1. | `12` |
+| Power per panel (Wp) | The rated power of one panel in watts-peak (Wp), as shown on its datasheet. | `500` |
+| Tilt from horizontal (°) | The angle of the panels from horizontal. Use `0` for flat panels and `90` for vertical panels. | `25` |
+| Azimuth clockwise from North (°) | The direction the panels face, measured clockwise from north. Enter `0` or `360` for north, `90` for east, `180` for south, and `270` for west. | `180` for the south roof |
+
+For the south roof in the example, 12 panels rated at 500 Wp each give an installed power of **6 kWp**. Enter `12` and `500` in their respective fields.
 
 ## Example · Ierapetra, Greece
 
