@@ -25,7 +25,7 @@ The project grew out of a university thesis case study on greenhouse photovoltai
 Download or clone this repository. Open a terminal in the repository folder and run the following commands.
 
 ```bash
-python -m pip install pandas
+python -m pip install -r requirements.txt
 python pv_yield_cli.py
 ```
 
