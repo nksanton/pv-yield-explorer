@@ -1,4 +1,4 @@
-# PV Yield Explorer
+# PV Surface Yield
 
 A Python tool that estimates solar electricity production for a photovoltaic installation with several surfaces at one location. Model a roof, facade, canopy, or greenhouse section with its own panel count, module power, tilt, and azimuth.
 
@@ -12,11 +12,11 @@ The project grew out of a university thesis case study on greenhouse photovoltai
 | Production by surface | Installed power (kWp) and the two production figures for each surface and month |
 | Annual production summary | Annual energy (kWh/year), average monthly energy, and average daily energy for each surface and the whole installation |
 
-## How to run PV Yield Explorer
+## How to run PV Surface Yield
 
 ### Google Colab
 
-1. [Open the notebook in Google Colab](https://colab.research.google.com/github/nksanton/pv-yield-explorer/blob/main/pv_yield_explorer.ipynb). You can also download [the notebook](pv_yield_explorer.ipynb) and upload it using **File → Upload notebook**.
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/nksanton/pv-surface-yield/blob/main/pv_surface_yield.ipynb). You can also download [the notebook](pv_surface_yield.ipynb) and upload it using **File → Upload notebook**.
 2. Choose **Runtime → Run all**.
 3. Enter the location. Use **Add surface** for each additional surface, then choose **Calculate**.
 
@@ -60,7 +60,7 @@ This hypothetical 13 kWp installation uses a shared location at **35.02381° N, 
 | East roof | 8 | 500 | 25° | 90° |
 | West facade | 6 | 500 | 90° | 270° |
 
-A sample run for these inputs estimated **19,190.27 kWh/year** in total. The previews show the filled form and extracts from the results.
+A sample run for these inputs estimated **19,190.27 kWh/year** in total. The previews show the filled form and the full results.
 
 ### Input data · PV surface settings
 
@@ -70,7 +70,7 @@ A sample run for these inputs estimated **19,190.27 kWh/year** in total. The pre
 
 ### Output data · Production results
 
-![Monthly production totals and the annual summary for the Ierapetra example](images/colab/example-results.png)
+![Monthly and mean daily production for each surface and the whole installation, plus the annual summary for the Ierapetra example](images/colab/example-results.png)
 
 ## Method and assumptions
 

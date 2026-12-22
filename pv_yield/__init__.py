@@ -1,1 +1,1 @@
-"""Shared calculations for PV Yield Explorer."""
+"""Shared calculations for PV Surface Yield."""

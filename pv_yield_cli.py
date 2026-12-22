@@ -1,4 +1,4 @@
-"""Run PV Yield Explorer in an interactive terminal."""
+"""Run PV Surface Yield in an interactive terminal."""
 
 import sys
 
@@ -41,7 +41,7 @@ def print_results(power_table, production_table):
 
 
 def main():
-    print("PV Yield Explorer")
+    print("PV Surface Yield")
     print(FIXED_NOTE)
     try:
         latitude, longitude, surfaces = read_study_inputs()

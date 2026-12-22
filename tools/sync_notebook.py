@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    notebook_path = root / "pv_yield_explorer.ipynb"
+    notebook_path = root / "pv_surface_yield.ipynb"
     notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
     core_cell = next(cell for cell in notebook["cells"] if cell.get("id") == "pv-core")
     core_source = (root / "pv_yield" / "core.py").read_text(encoding="utf-8")
